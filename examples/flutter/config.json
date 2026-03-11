@@ -1,0 +1,45 @@
+{
+  "base_branch": "main",
+  "wave_verification": "final",
+  "simplify": "off",
+  "models": {
+    "default": "opus",
+    "explore": "haiku"
+  },
+  "escalation": {
+    "max_scope_retries": 2,
+    "scope_timeout_minutes": 30
+  },
+  "concurrency": {
+    "max_sessions": 20,
+    "max_parallel": 2
+  },
+  "quality": {
+    "coverage_threshold": 60,
+    "max_task_files": 25,
+    "max_tasks_per_scope": 5
+  },
+  "timeouts": {
+    "server_startup_seconds": 120,
+    "git_mutex_seconds": 120
+  },
+  "apps": [
+    {
+      "name": "mobile",
+      "path": "apps/mobile",
+      "type": "frontend",
+      "agent": "flutter",
+      "env_files": [".env"]
+    },
+    {
+      "name": "api",
+      "path": "apps/api",
+      "type": "backend",
+      "env_files": [".env.local"]
+    }
+  ],
+  "type_bridge": [
+    { "filter": "api", "command": "generate:openapi" },
+    { "filter": "mobile", "command": "generate:api-client" }
+  ]
+}

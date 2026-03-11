@@ -1,0 +1,45 @@
+{
+  "base_branch": "main",
+  "wave_verification": "final",
+  "simplify": "off",
+  "models": {
+    "default": "opus",
+    "explore": "haiku"
+  },
+  "escalation": {
+    "max_scope_retries": 2,
+    "scope_timeout_minutes": 30
+  },
+  "concurrency": {
+    "max_sessions": 15,
+    "max_parallel": 2
+  },
+  "quality": {
+    "coverage_threshold": 85,
+    "max_task_files": 20,
+    "max_tasks_per_scope": 5
+  },
+  "timeouts": {
+    "server_startup_seconds": 30,
+    "git_mutex_seconds": 90
+  },
+  "apps": [
+    {
+      "name": "api",
+      "path": "src",
+      "type": "backend",
+      "agent": "python",
+      "env_files": [".env"]
+    },
+    {
+      "name": "frontend",
+      "path": "frontend",
+      "type": "frontend",
+      "env_files": [".env.local"]
+    }
+  ],
+  "type_bridge": [
+    { "filter": "api", "command": "generate:openapi" },
+    { "filter": "frontend", "command": "generate:api-types" }
+  ]
+}

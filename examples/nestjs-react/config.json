@@ -1,0 +1,62 @@
+{
+  "base_branch": "develop",
+  "_base_branch": "string — branch that pitch branches fork from and merge back to",
+  "wave_verification": "final",
+  "_wave_verification": "final | every — when Gate 16 (E2E + visual) runs relative to waves",
+  "simplify": "off",
+  "_simplify": "off | every | final — post-scope code cleanup agent dispatch policy",
+  "models": {
+    "default": "opus",
+    "explore": "haiku",
+    "_default": "string — fallback model for all agents not listed individually",
+    "_explore": "string — model for Explore sub-agent (codebase file discovery)",
+    "_per_agent": "optional per-agent overrides: scope-builder, backend, frontend, test-architect, verifier, technical-writer, simplifier"
+  },
+  "_models": "Agent model config. Resolution: models.{agent} → models.default → agent frontmatter",
+  "escalation": {
+    "max_scope_retries": 2,
+    "_max_scope_retries": "int — max retry attempts before scope is marked failed",
+    "scope_timeout_minutes": 30,
+    "_scope_timeout_minutes": "int (minutes) — kill scope session if exceeded"
+  },
+  "concurrency": {
+    "max_sessions": 20,
+    "_max_sessions": "int — safety limit on total session count (env: MAX_SESSIONS)",
+    "max_parallel": 2,
+    "_max_parallel": "int — max parallel claude -p sessions (env: BINARYOS_MAX_CONCURRENT)"
+  },
+  "quality": {
+    "coverage_threshold": 70,
+    "_coverage_threshold": "int — min line coverage % on changed files (env: COVERAGE_THRESHOLD)",
+    "max_task_files": 30,
+    "_max_task_files": "int — max changed files per task (env: MAX_TASK_FILES)",
+    "max_tasks_per_scope": 6,
+    "_max_tasks_per_scope": "int — max tasks before scope-builder merges similar items"
+  },
+  "timeouts": {
+    "server_startup_seconds": 90,
+    "_server_startup_seconds": "int — max wait for dev server health check",
+    "git_mutex_seconds": 120,
+    "_git_mutex_seconds": "int — max wait for git merge lock acquisition"
+  },
+  "apps": [
+    {
+      "name": "platform-api",
+      "path": "apps/platform-api",
+      "type": "backend",
+      "env_files": [".env.local"]
+    },
+    {
+      "name": "platform-portal",
+      "path": "apps/platform-portal",
+      "type": "frontend",
+      "env_files": [".env.local", ".env.contract", ".env.e2e"]
+    }
+  ],
+  "_apps": "App registry. type: backend|frontend. Scripts iterate over this for env symlinks, test gates, and type classification.",
+  "type_bridge": [
+    { "filter": "platform-api", "command": "swagger:export" },
+    { "filter": "platform-portal", "command": "generate:api-types" }
+  ],
+  "_type_bridge": "Ordered pipeline. Each entry runs sequentially: pnpm --filter {filter} run {command}"
+}

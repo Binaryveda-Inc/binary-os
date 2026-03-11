@@ -1,0 +1,42 @@
+{
+  "_comment": "BinaryOS hook wiring. Merged into .claude/settings.json by 'binaryos init'.",
+  "statusLine": {
+    "type": "command",
+    "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/statusline-context.sh"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/enforce-boundary.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE_PATH=$(jq -r '.tool_input.file_path // empty' < /dev/stdin); [[ \"$FILE_PATH\" == *.md ]] && exit 0; cd \"$CLAUDE_PROJECT_DIR\" && {{FORMAT_WRITE_CMD}} \"$FILE_PATH\" 2>/dev/null; exit 0"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "{{AGENT_MATCHER}}",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/subagent-stop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

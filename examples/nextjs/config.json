@@ -1,0 +1,48 @@
+{
+  "base_branch": "main",
+  "wave_verification": "final",
+  "simplify": "every",
+  "models": {
+    "default": "opus",
+    "explore": "haiku",
+    "simplifier": "sonnet"
+  },
+  "escalation": {
+    "max_scope_retries": 2,
+    "scope_timeout_minutes": 25
+  },
+  "concurrency": {
+    "max_sessions": 15,
+    "max_parallel": 3
+  },
+  "quality": {
+    "coverage_threshold": 80,
+    "max_task_files": 20,
+    "max_tasks_per_scope": 5
+  },
+  "timeouts": {
+    "server_startup_seconds": 60,
+    "git_mutex_seconds": 90
+  },
+  "apps": [
+    {
+      "name": "web",
+      "path": "apps/web",
+      "type": "frontend",
+      "env_files": [".env.local"]
+    },
+    {
+      "name": "admin",
+      "path": "apps/admin",
+      "type": "frontend",
+      "env_files": [".env.local"]
+    },
+    {
+      "name": "api",
+      "path": "packages/api",
+      "type": "backend",
+      "env_files": [".env.local"]
+    }
+  ],
+  "type_bridge": []
+}
