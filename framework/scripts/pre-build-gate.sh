@@ -7,7 +7,7 @@
 # Arguments:
 #   $1 = pitch file path (relative to repo root or absolute)
 #   $2 = scope number (e.g., "001")
-#   $3 = affected directories (colon-separated, e.g., apps/platform-api:apps/platform-portal)
+#   $3 = affected directories (colon-separated, e.g., apps/api:apps/web)
 #
 # Exit codes:
 #   0 = Both gates pass

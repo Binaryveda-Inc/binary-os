@@ -118,7 +118,7 @@ The postal service pattern reduces delegation to ~50 tokens (a file path) and re
   "task_number": 1,
   "description": "Implement the orders repository with findTrends method",
   "requirements": ["R-001", "R-002"],
-  "boundary": ["apps/platform-api/src/orders/"],
+  "boundary": ["apps/api/src/orders/"],
   "worktree_path": "/tmp/binaryos-worktrees/pitch-name/scope-001",
   "report_path": "/tmp/binaryos-worktrees/pitch-name/scope-001/task-1-report.json",
   "delegation_template": "..."
