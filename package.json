@@ -1,0 +1,38 @@
+{
+  "name": "binaryos",
+  "version": "1.0.0",
+  "description": "AI build orchestration framework for Claude Code. Shape Up methodology with 16-gate mechanical enforcement.",
+  "type": "module",
+  "bin": {
+    "binaryos": "cli/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/cli/*.test.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "ai-orchestration",
+    "shape-up",
+    "build-automation",
+    "code-quality"
+  ],
+  "author": "Binaryveda Inc.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "commander": "^13.0.0",
+    "@inquirer/prompts": "^7.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Binaryveda-Inc/binary-os.git"
+  },
+  "files": [
+    "cli/",
+    "framework/",
+    "LICENSE",
+    "README.md"
+  ]
+}
