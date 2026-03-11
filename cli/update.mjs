@@ -114,12 +114,23 @@ export async function update(options) {
   }
 }
 
-function extractSkillsArray(content) {
-  const match = content.match(/^skills:\s*\n((?:\s+-\s+.+\n)*)/m);
-  if (match) return match[0];
+export function extractSkillsArray(content) {
+  // Multi-line YAML list format:
+  //   skills:
+  //     - skill-name
+  const multiLine = content.match(/^skills:\s*\n((?:\s+-\s+.+\n)*)/m);
+  if (multiLine && multiLine[1].trim()) return multiLine[0];
   return null;
 }
 
-function replaceSkillsArray(content, skillsBlock) {
-  return content.replace(/^skills:\s*\n((?:\s+-\s+.+\n)*)/m, skillsBlock);
+export function replaceSkillsArray(content, skillsBlock) {
+  // Replace multi-line skills block
+  if (/^skills:\s*\n(?:\s+-\s+.+\n)*/m.test(content)) {
+    return content.replace(/^skills:\s*\n((?:\s+-\s+.+\n)*)/m, skillsBlock);
+  }
+  // Replace inline empty array: skills: []
+  if (/^skills:\s*\[\s*\]/m.test(content)) {
+    return content.replace(/^skills:\s*\[\s*\]/m, skillsBlock.trimEnd());
+  }
+  return content;
 }

@@ -164,7 +164,7 @@ export async function init() {
   console.log('  Run /shape in Claude Code to create your first pitch.\n');
 }
 
-function detectProject(dir) {
+export function detectProject(dir) {
   const result = { type: null, packageManager: null, defaultBranch: 'main', forge: 'github' };
 
   if (existsSync(join(dir, 'package.json'))) {
@@ -329,7 +329,7 @@ function copyFrameworkFiles(projectDir) {
   }
 }
 
-function mergeSettings(projectDir, config) {
+export function mergeSettings(projectDir, config) {
   const settingsPath = join(projectDir, '.claude', 'settings.json');
   let settings = {};
 
